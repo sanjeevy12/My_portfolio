@@ -1166,14 +1166,14 @@
                 <span class="ci-icon">📍</span>
                 <div class="ci-text">
                   <span class="ci-label">Location</span>
-                  <span class="ci-val">Ranipet, Tamil Nadu, India</span>
+                  <span class="ci-val">Chennai, Tamil Nadu, India</span>
                 </div>
               </div>
               <div class="con-item">
                 <span class="ci-icon">🏢</span>
                 <div class="ci-text">
                   <span class="ci-label">Current Role</span>
-                  <span class="ci-val">Ultraserve Medical System</span>
+                  <span class="ci-val">Service & Calibration Engineer</span>
                 </div>
               </div>
               <div class="con-item">
@@ -1226,14 +1226,18 @@
               <input type="email" id="email" placeholder="john@example.com" />
             </div>
             <div class="fgrp">
-              <label>Subject</label>
               <select id="subject">
                 <option value="">Select a topic...</option>
                 <option>Medical Device Service</option>
+                <option>Medical Device Calibration</option>
+                <option>NABH Compliance Support</option>
+                <option>Medical Product Research & Development</option>
                 <option>IoT Development</option>
+                <option>Embedded Systems Development</option>
                 <option>Customer Support</option>
                 <option>Freelance Project</option>
                 <option>Job Opportunity</option>
+                <option>Collaboration</option>
                 <option>Other</option>
               </select>
             </div>
@@ -1293,7 +1297,7 @@
               <div class="map-pin">
                 <div class="map-pin-ring"></div>
                 <div class="map-pin-dot"></div>
-                <span class="map-label">Ranipet, TN · India</span>
+                <span class="map-label">Chennai, TN · India</span>
               </div>
             </div>
           </div>
@@ -1559,24 +1563,72 @@
     </script>
     <script>
       function submitForm() {
-        const f = document.getElementById("fname").value;
-        const e = document.getElementById("email").value;
-        const m = document.getElementById("message").value;
-        if (!f || !e || !m) {
-          alert("Please fill in Name, Email and Message.");
+        const fname = document.getElementById("fname").value.trim();
+        const lname = document.getElementById("lname").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const subject = document.getElementById("subject").value;
+        const message = document.getElementById("message").value.trim();
+
+        if (!fname || !email || !message) {
+          alert("Please fill all required fields.");
           return;
         }
+
         const btn = document.querySelector(".form-btn");
-        btn.textContent = "Transmitting...";
-        setTimeout(() => {
-          btn.style.display = "none";
-          document.getElementById("formSuccess").style.display = "block";
-          ["fname", "lname", "email", "message"].forEach(
-            (id) => (document.getElementById(id).value = ""),
-          );
-          document.getElementById("subject").value = "";
-        }, 1200);
+
+        const originalBtn = btn.innerHTML;
+
+        btn.innerHTML = "Transmitting...";
+        btn.disabled = true;
+
+        const templateParams = {
+          from_name: fname + " " + lname,
+
+          from_email: email,
+
+          subject: subject,
+
+          message: message,
+        };
+
+        emailjs
+          .send(
+            "service_mdspccl",
+
+            "template_c8rbsnm",
+
+            templateParams,
+          )
+
+          .then(function () {
+            document.getElementById("formSuccess").style.display = "block";
+
+            document.getElementById("fname").value = "";
+            document.getElementById("lname").value = "";
+            document.getElementById("email").value = "";
+            document.getElementById("subject").selectedIndex = 0;
+            document.getElementById("message").value = "";
+
+            btn.innerHTML = originalBtn;
+            btn.disabled = false;
+          })
+
+          .catch(function (error) {
+            console.log(error);
+
+            alert("Message could not be sent.");
+
+            btn.innerHTML = originalBtn;
+            btn.disabled = false;
+          });
       }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+    <script>
+      emailjs.init({
+        publicKey: "dSPZZYUeDmUcCpqso",
+      });
     </script>
   </body>
 </html>
